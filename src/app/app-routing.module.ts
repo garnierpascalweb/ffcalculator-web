@@ -13,7 +13,7 @@ const routes: Routes = [
       { path: 'add', component: ResultAddComponent },
       { path: 'list', component: ResultListComponent },
       { path: 'overview', component: OverviewComponent },
-      { path: '', redirectTo: 'add', pathMatch: 'full' }
+      { path: '', redirectTo: 'list', pathMatch: 'full' }
     ]
   }
 ];
