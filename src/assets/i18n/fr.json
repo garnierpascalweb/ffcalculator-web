@@ -27,7 +27,7 @@
         "CARD": {
             "LABEL": "P{{pos}} sur {{prts}} participants"
         },
-        "EMPTY": "Aucun résultat a afficher",
+        "EMPTY": "Les résultats apparaitront ici",
         "MAT_TAB_TITLE" : "Liste des résultats"
     },     
     "OVERVIEW" : {
