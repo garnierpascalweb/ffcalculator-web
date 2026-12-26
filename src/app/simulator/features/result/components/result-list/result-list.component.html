@@ -1,20 +1,23 @@
-<div class="screen"> 
+<div class="screen">
   <div class="result-list">
-    <ng-container *ngIf="results$ | async as results">
-      <ng-container *ngIf="top15Set$ | async as top15Set">
-         <!-- CAS : liste remplie -->
-        <app-result-details
-          *ngFor="let result of results"
-          [result]="result"
-          [isTop15]="top15Set.has(result.pts)"
-        >
-        </app-result-details>        
-         <!-- CAS : liste vide -->
-           <div *ngIf="results.length === 0" class="empty-state">
-          <img src="assets/img/ffcalculator-full-512.png" alt="vide" class="empty-icon" />
-          <p>{{ "RESULT_DETAILS.EMPTY" | translate }}</p>
-        </div>
-      </ng-container>
-    </ng-container>
+    @if (results$ | async; as results) {
+      @if (top15Set$ | async; as top15Set) {
+        <!-- CAS : liste remplie -->
+        @for (result of results; track result) {
+          <app-result-details
+            [result]="result"
+            [isTop15]="top15Set.has(result.pts)"
+            >
+          </app-result-details>
+        }
+        <!-- CAS : liste vide -->
+        @if (results.length === 0) {
+          <div class="empty-state">
+            <img src="assets/img/ffcalculator-full-512.png" alt="vide" class="empty-icon" />
+            <p>{{ "RESULT_DETAILS.EMPTY" | translate }}</p>
+          </div>
+        }
+      }
+    }
   </div>
 </div>
