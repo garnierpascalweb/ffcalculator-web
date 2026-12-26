@@ -13,9 +13,10 @@ import { Router } from '@angular/router';
 
 
 @Component({
-  selector: 'app-result-add',
-  templateUrl: './result-add.component.html',
-  styleUrls: ['./result-add.component.scss']
+    selector: 'app-result-add',
+    templateUrl: './result-add.component.html',
+    styleUrls: ['./result-add.component.scss'],
+    standalone: false
 })
 export class ResultAddComponent implements OnInit {
 

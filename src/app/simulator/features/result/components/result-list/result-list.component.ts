@@ -5,9 +5,10 @@ import { ResultService } from '../../services/result.service';
 
 
 @Component({
-  selector: 'app-result-list',
-  templateUrl: './result-list.component.html',
-  styleUrls: ['./result-list.component.scss']
+    selector: 'app-result-list',
+    templateUrl: './result-list.component.html',
+    styleUrls: ['./result-list.component.scss'],
+    standalone: false
 })
 export class ResultListComponent {
 

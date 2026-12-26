@@ -5,9 +5,10 @@ import { HelpComponent } from '../help/help.component';
 
 
 @Component({
-  selector: 'app-help-menu',
-  templateUrl: './help-menu.component.html',
-  styleUrls: ['./help-menu.component.scss']
+    selector: 'app-help-menu',
+    templateUrl: './help-menu.component.html',
+    styleUrls: ['./help-menu.component.scss'],
+    standalone: false
 })
 export class HelpMenuComponent {
   private readonly TAG = 'HelpMenuComponent';

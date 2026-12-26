@@ -6,9 +6,10 @@ import { environment } from 'src/environments/environment';
 
 
 @Component({
-  selector: 'app-share-menu',
-  templateUrl: './share-menu.component.html',
-  styleUrls: ['./share-menu.component.scss']
+    selector: 'app-share-menu',
+    templateUrl: './share-menu.component.html',
+    styleUrls: ['./share-menu.component.scss'],
+    standalone: false
 })
 export class ShareMenuComponent {
   private readonly TAG = 'ShareMenuComponent';

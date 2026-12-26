@@ -3,9 +3,10 @@ import { Observable } from 'rxjs';
 
 
 @Component({
-  selector: 'app-synthesis',
-  templateUrl: './synthesis.component.html',
-  styleUrls: ['./synthesis.component.scss']
+    selector: 'app-synthesis',
+    templateUrl: './synthesis.component.html',
+    styleUrls: ['./synthesis.component.scss'],
+    standalone: false
 })
 export class SynthesisComponent {
   /**

@@ -5,9 +5,10 @@ import { ViewService } from '../../services/view.service';
 
 
 @Component({
-  selector: 'app-view-menu',
-  templateUrl: './view-menu.component.html',
-  styleUrls: ['./view-menu.component.scss']
+    selector: 'app-view-menu',
+    templateUrl: './view-menu.component.html',
+    styleUrls: ['./view-menu.component.scss'],
+    standalone: false
 })
 export class ViewMenuComponent implements OnInit {
   viewOptions!: ViewOption[];

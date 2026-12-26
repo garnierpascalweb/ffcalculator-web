@@ -7,9 +7,10 @@ import { PointsService } from 'src/app/simulator/shared/services/points.service'
 import { Result } from '../../models/result.model';
 
 @Component({
-  selector: 'app-result-dialog',
-  templateUrl: './result-dialog.component.html',
-  styleUrls: ['./result-dialog.component.scss'],
+    selector: 'app-result-dialog',
+    templateUrl: './result-dialog.component.html',
+    styleUrls: ['./result-dialog.component.scss'],
+    standalone: false
 })
 export class ResultDialogComponent {
 

@@ -10,9 +10,10 @@ import { ResultService } from '../../services/result.service';
 import { ResultDialogComponent } from '../result-dialog/result-dialog.component';
 
 @Component({
-  selector: 'app-result-details',
-  templateUrl: './result-details.component.html',
-  styleUrls: ['./result-details.component.scss'],
+    selector: 'app-result-details',
+    templateUrl: './result-details.component.html',
+    styleUrls: ['./result-details.component.scss'],
+    standalone: false
 })
 export class ResultDetailsComponent {
   /**

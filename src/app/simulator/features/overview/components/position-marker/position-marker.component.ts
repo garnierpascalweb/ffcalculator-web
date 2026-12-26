@@ -2,9 +2,10 @@ import { Component, Input } from '@angular/core';
 import { Observable } from 'rxjs';
 
 @Component({
-  selector: 'app-position-marker',
-  templateUrl: './position-marker.component.html',
-  styleUrls: ['./position-marker.component.scss']
+    selector: 'app-position-marker',
+    templateUrl: './position-marker.component.html',
+    styleUrls: ['./position-marker.component.scss'],
+    standalone: false
 })
 export class PositionMarkerComponent {
   @Input() percent!: Observable<number>;
