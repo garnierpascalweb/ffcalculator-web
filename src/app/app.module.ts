@@ -17,7 +17,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatMenuModule } from '@angular/material/menu';
@@ -51,64 +51,53 @@ export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 }
 
-@NgModule({
-  declarations: [
-    AppComponent,    
-    DateFrFormatReadablePipe,
-    ResultListComponent,
-    ResultDetailsComponent,
-    ResultAddComponent,
-    ViewListComponent,
-    ViewMenuComponent,
-    OverviewComponent, 
-    PositionMarkerComponent, 
-    SynthesisComponent, 
-    HelpMenuComponent, 
-    ShareMenuComponent, 
-    HelpComponent, 
-    ResultDialogComponent, 
-    ShellComponent, 
-    NavigationComponent
-  ],
-  imports: [
-    BrowserModule.withServerTransition({ appId: 'serverApp' }),
-    AppRoutingModule,
-    BrowserAnimationsModule,
-    HttpClientModule,
-    MatSlideToggleModule,
-    MatTabsModule,    
-    MatGridListModule,
-    MatInputModule,
-    MatDialogModule,
-    MatFormFieldModule,
-    MatSelectModule,
-    MatExpansionModule,
-    MatIconModule,
-    MatTooltipModule,
-    MatDividerModule,    
-    MatButtonModule,
-    MatDialogModule,
-    MatAutocompleteModule,
-    MatToolbarModule,
-    MatMenuModule,
-    MatCardModule,
-    MatSnackBarModule,
-    FormsModule,
-    ReactiveFormsModule,
-    TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [HttpClient]
-      }
-    }),
-
-
-  ],
-  providers: [],
-  bootstrap: [AppComponent],
-  exports: [
-   
-  ]
-})
+@NgModule({ declarations: [
+        AppComponent,
+        DateFrFormatReadablePipe,
+        ResultListComponent,
+        ResultDetailsComponent,
+        ResultAddComponent,
+        ViewListComponent,
+        ViewMenuComponent,
+        OverviewComponent,
+        PositionMarkerComponent,
+        SynthesisComponent,
+        HelpMenuComponent,
+        ShareMenuComponent,
+        HelpComponent,
+        ResultDialogComponent,
+        ShellComponent,
+        NavigationComponent
+    ],
+    bootstrap: [AppComponent],
+    exports: [], imports: [BrowserModule.withServerTransition({ appId: 'serverApp' }),
+        AppRoutingModule,
+        BrowserAnimationsModule,
+        MatSlideToggleModule,
+        MatTabsModule,
+        MatGridListModule,
+        MatInputModule,
+        MatDialogModule,
+        MatFormFieldModule,
+        MatSelectModule,
+        MatExpansionModule,
+        MatIconModule,
+        MatTooltipModule,
+        MatDividerModule,
+        MatButtonModule,
+        MatDialogModule,
+        MatAutocompleteModule,
+        MatToolbarModule,
+        MatMenuModule,
+        MatCardModule,
+        MatSnackBarModule,
+        FormsModule,
+        ReactiveFormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useFactory: HttpLoaderFactory,
+                deps: [HttpClient]
+            }
+        })], providers: [provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule { }
