@@ -70,7 +70,8 @@ export function HttpLoaderFactory(http: HttpClient) {
         NavigationComponent
     ],
     bootstrap: [AppComponent],
-    exports: [], imports: [BrowserModule.withServerTransition({ appId: 'serverApp' }),
+    exports: [], imports: [
+        BrowserModule,
         AppRoutingModule,
         BrowserAnimationsModule,
         MatSlideToggleModule,
