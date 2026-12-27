@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule, isDevMode } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -39,6 +39,7 @@ import { DateFrFormatReadablePipe } from './simulator/shared/pipes/date-fr-forma
 import { ResultDialogComponent } from './simulator/features/result/components/result-dialog/result-dialog.component';
 import { ShellComponent } from './simulator/layout/shell/shell.component';
 import { NavigationComponent } from './simulator/layout/navigation/navigation.component';
+import { ServiceWorkerModule } from '@angular/service-worker';
 
 
 
@@ -100,5 +101,13 @@ export function HttpLoaderFactory(http: HttpClient) {
                 useFactory: HttpLoaderFactory,
                 deps: [HttpClient]
             }
-        })], providers: [provideHttpClient(withInterceptorsFromDi())] })
+        }),
+        
+      ServiceWorkerModule.register('ngsw-worker.js', {
+        enabled: !isDevMode(),
+        // Register the ServiceWorker as soon as the application is stable
+        // or after 30 seconds (whichever comes first).
+        registrationStrategy: 'registerWhenStable:30000'
+      })
+    ], providers: [provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule { }
